@@ -1,0 +1,59 @@
+# Remote MCP Assist v3.0 — 有域名全新服务器一键部署（Caddy 2 自动 HTTPS/WSS）
+#
+# 用法（在 deploy/docker 目录下执行）：
+#   cp .env.example .env
+#   # 编辑 .env 填入 DOMAIN（如 assist.example.com）与 RELAY_ADMIN_TOKEN
+#   docker compose -f docker-compose.caddy.yml up -d --build
+#
+# 请先将域名 A/AAAA 记录指向本机公网 IP，并在防火墙放行 TCP 80 与 443。
+
+services:
+  relay:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    container_name: remote-mcp-assist-relay
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    environment:
+      RELAY_HOST: "0.0.0.0"
+      RELAY_PORT: "19443"
+      RELAY_ADMIN_TOKEN: "${RELAY_ADMIN_TOKEN:?请在 .env 中设置 RELAY_ADMIN_TOKEN（至少 16 位）}"
+      RELAY_PUBLIC_URL: "https://${DOMAIN:?请在 .env 中设置 DOMAIN（例如 assist.example.com）}"
+      RELAY_TRUST_PROXY: "true"
+      RELAY_TEMPLATE_DIR: "/app/templates"
+      RELAY_INVITE_TTL_SEC: "${RELAY_INVITE_TTL_SEC:-900}"
+      RELAY_LEASE_GRACE_SEC: "${RELAY_LEASE_GRACE_SEC:-300}"
+      RELAY_LOG_LEVEL: "${RELAY_LOG_LEVEL:-INFO}"
+    networks:
+      - assist-internal
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: remote-mcp-assist-caddy
+    restart: unless-stopped
+    depends_on:
+      relay:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: "${DOMAIN:?请在 .env 中设置 DOMAIN（例如 assist.example.com）}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - assist-internal
+
+networks:
+  assist-internal:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

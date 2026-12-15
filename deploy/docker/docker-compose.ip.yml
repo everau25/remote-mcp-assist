@@ -1,0 +1,33 @@
+# Remote MCP Assist v3.0 — 无域名纯 IP 服务器一键部署
+#
+# 用法（在 deploy/docker 目录下执行）：
+#   cp .env.example .env
+#   # 编辑 .env 填入 RELAY_ADMIN_TOKEN（至少 16 位，推荐 64 位十六进制）
+#   docker compose -f docker-compose.ip.yml up -d --build
+#
+# 防火墙请放行 TCP ${RELAY_PORT:-19443}（默认 19443）。
+
+services:
+  relay:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    container_name: remote-mcp-assist-relay
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    ports:
+      - "${RELAY_PORT:-19443}:${RELAY_PORT:-19443}"
+    environment:
+      RELAY_HOST: "0.0.0.0"
+      RELAY_PORT: "${RELAY_PORT:-19443}"
+      RELAY_ADMIN_TOKEN: "${RELAY_ADMIN_TOKEN:?请在 .env 中设置 RELAY_ADMIN_TOKEN（至少 16 位）}"
+      # 可选：填写 http://<你的公网IP>:19443；留空时服务端会自动按客户端请求的 Host 头拼装邀请链接
+      RELAY_PUBLIC_URL: "${RELAY_PUBLIC_URL:-}"
+      RELAY_TRUST_PROXY: "false"
+      RELAY_TEMPLATE_DIR: "/app/templates"
+      RELAY_INVITE_TTL_SEC: "${RELAY_INVITE_TTL_SEC:-900}"
+      RELAY_LEASE_GRACE_SEC: "${RELAY_LEASE_GRACE_SEC:-300}"
+      RELAY_LOG_LEVEL: "${RELAY_LOG_LEVEL:-INFO}"

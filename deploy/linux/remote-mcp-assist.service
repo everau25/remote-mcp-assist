@@ -1,0 +1,29 @@
+[Unit]
+Description=Remote MCP Assist v3.0 Relay Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=remote-assist
+Group=remote-assist
+WorkingDirectory=/opt/remote-mcp-assist
+EnvironmentFile=/opt/remote-mcp-assist/relay.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/remote-mcp-assist/relay_server.py
+Restart=on-failure
+RestartSec=3
+
+# 资源与安全隔离（零依赖 Python 进程常驻内存约 25-35 MB）
+MemoryMax=128M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/remote-mcp-assist
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

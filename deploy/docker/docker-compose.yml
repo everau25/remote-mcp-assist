@@ -1,0 +1,33 @@
+# Remote MCP Assist v3.0 — 配合已有反向代理部署（Nginx / 宝塔 / 1Panel / Cloudflare）
+#
+# 本编排仅将中转服务绑定到宿主机回环地址 127.0.0.1:${RELAY_PORT:-19443}，不直接暴露公网端口。
+# 用法（在 deploy/docker 目录下执行）：
+#   cp .env.example .env
+#   # 编辑 .env 填入 RELAY_ADMIN_TOKEN 与 RELAY_PUBLIC_URL（如 https://assist.example.com）
+#   docker compose up -d --build
+#
+# 随后在现有 Nginx / 宝塔 / 1Panel / Caddy 中反向代理到 http://127.0.0.1:19443（并开启 /ws/ WebSocket 透传）。
+
+services:
+  relay:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    container_name: remote-mcp-assist-relay
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    ports:
+      - "127.0.0.1:${RELAY_PORT:-19443}:19443"
+    environment:
+      RELAY_HOST: "0.0.0.0"
+      RELAY_PORT: "19443"
+      RELAY_ADMIN_TOKEN: "${RELAY_ADMIN_TOKEN:?请在 .env 中设置 RELAY_ADMIN_TOKEN（至少 16 位）}"
+      RELAY_PUBLIC_URL: "${RELAY_PUBLIC_URL:-}"
+      RELAY_TRUST_PROXY: "true"
+      RELAY_TEMPLATE_DIR: "/app/templates"
+      RELAY_INVITE_TTL_SEC: "${RELAY_INVITE_TTL_SEC:-900}"
+      RELAY_LEASE_GRACE_SEC: "${RELAY_LEASE_GRACE_SEC:-300}"
+      RELAY_LOG_LEVEL: "${RELAY_LOG_LEVEL:-INFO}"

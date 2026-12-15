@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-label="Remote MCP Assist">
+  <defs>
+    <linearGradient id="bg" x1="14" y1="14" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="14" y1="14" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="100" height="100" rx="24" fill="url(#bg)" stroke="url(#ring)" stroke-width="3"/>
+  <path d="M36 56L52 68L36 80" stroke="#F8FAFC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 80H78" stroke="#38BDF8" stroke-width="7" stroke-linecap="round"/>
+  <path d="M74 42A15 15 0 0 0 89 57" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-opacity="0.9"/>
+  <path d="M64 42A25 25 0 0 0 89 67" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.45"/>
+  <circle cx="89" cy="42" r="7.5" fill="#10B981" stroke="#ECFDF5" stroke-width="2.5"/>
+</svg>

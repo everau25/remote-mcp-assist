@@ -1,0 +1,12 @@
+{
+  "name": "remote-mcp-assist",
+  "displayName": "Remote MCP Assist",
+  "version": "3.0.0",
+  "description": "零依赖 1 对 1 远程电脑排障插件：支持局域网/虚拟局域网直连与自备服务器，对话内一键建链、实时等待上线、诊断修复与安全断连。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "帮对方修电脑，生成局域网或自备服务器的远程协助链接",
+    "一键体检当前连上的远程电脑状态和网络",
+    "结束本次远程协助并关闭本地中转服务"
+  ]
+}

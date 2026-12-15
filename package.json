@@ -1,0 +1,19 @@
+{
+  "name": "remote-mcp-assist",
+  "version": "3.0.0",
+  "description": "Zero-dependency 1-to-1 remote computer troubleshooting for Antigravity via LAN/Virtual LAN or self-hosted relay.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "remote-assist": "./bin/remote-assist.mjs"
+  },
+  "scripts": {
+    "setup": "node ./bin/remote-assist.mjs setup",
+    "ui": "node ./bin/remote-assist.mjs ui",
+    "doctor": "node ./bin/remote-assist.mjs doctor",
+    "test:mcp": "node ./local-mcp/test_mcp.mjs"
+  }
+}

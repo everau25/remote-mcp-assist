@@ -1,0 +1,13 @@
+# Remote MCP Assist v3.0 — Caddy 2 裸机反向代理配置模板
+# 使用前请将 assist.example.com 替换为你的实际域名（如修改了中转端口，同步修改 19443）。
+# 可直接追加到 /etc/caddy/Caddyfile 后执行：sudo systemctl reload caddy
+
+assist.example.com {
+    request_body {
+        max_size 8MB
+    }
+
+    reverse_proxy 127.0.0.1:19443 {
+        header_up X-Real-IP {remote_host}
+    }
+}
